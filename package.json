@@ -1,0 +1,159 @@
+{
+  "name": "safe-quit",
+  "displayName": "Safe Quit – Confirmation avant de quitter",
+  "description": "Demande une confirmation avant Ctrl+Q / Cmd+Q, la fermeture de fenêtre ou de dossier. Fini les fermetures accidentelles de VS Code !",
+  "version": "1.0.1",
+  "publisher": "devtools-community",
+  "icon": "icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yssouf-12/Safe-Quit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Yssouf-12/Safe-Quit/issues"
+  },
+  "homepage": "https://github.com/Yssouf-12/Safe-Quit#readme",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Keymaps"
+  ],
+  "keywords": [
+    "quit",
+    "confirm",
+    "ctrl+q",
+    "cmd+q",
+    "close",
+    "safety",
+    "quitter",
+    "confirmation"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "safeQuit.quit",
+        "title": "Quitter (avec confirmation)",
+        "category": "Safe Quit"
+      },
+      {
+        "command": "safeQuit.closeWindow",
+        "title": "Fermer la fenêtre (avec confirmation)",
+        "category": "Safe Quit"
+      },
+      {
+        "command": "safeQuit.closeFolder",
+        "title": "Fermer le dossier (avec confirmation)",
+        "category": "Safe Quit"
+      },
+      {
+        "command": "safeQuit.toggle",
+        "title": "Activer / désactiver la protection",
+        "category": "Safe Quit"
+      },
+      {
+        "command": "safeQuit.enableNativeConfirm",
+        "title": "Activer la confirmation pour les fermetures à la souris",
+        "category": "Safe Quit"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+q",
+        "command": "safeQuit.quit",
+        "when": "isLinux && config.safeQuit.enabled && config.safeQuit.protect.quit"
+      },
+      {
+        "key": "ctrl+q",
+        "mac": "cmd+q",
+        "command": "safeQuit.quit",
+        "when": "isMac && config.safeQuit.enabled && config.safeQuit.protect.quit"
+      },
+      {
+        "key": "ctrl+shift+w",
+        "mac": "cmd+shift+w",
+        "command": "safeQuit.closeWindow",
+        "when": "config.safeQuit.enabled && config.safeQuit.protect.closeWindow"
+      },
+      {
+        "key": "ctrl+w",
+        "mac": "cmd+w",
+        "command": "safeQuit.closeWindow",
+        "when": "config.safeQuit.enabled && config.safeQuit.protect.closeWindow && !editorIsOpen && !multipleEditorGroups"
+      },
+      {
+        "key": "ctrl+k f",
+        "mac": "cmd+k f",
+        "command": "safeQuit.closeFolder",
+        "when": "config.safeQuit.enabled && config.safeQuit.protect.closeFolder && workbenchState != 'empty'"
+      }
+    ],
+    "configuration": {
+      "title": "Safe Quit",
+      "properties": {
+        "safeQuit.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Active la protection contre les fermetures accidentelles."
+        },
+        "safeQuit.mode": {
+          "type": "string",
+          "enum": [
+            "dialog",
+            "doublePress"
+          ],
+          "enumDescriptions": [
+            "Affiche une boîte de dialogue de confirmation.",
+            "Il faut appuyer deux fois sur le raccourci (comme Chrome)."
+          ],
+          "default": "dialog",
+          "description": "Méthode de confirmation."
+        },
+        "safeQuit.doublePressDelay": {
+          "type": "number",
+          "default": 1500,
+          "minimum": 300,
+          "maximum": 5000,
+          "description": "Délai (ms) pour le second appui en mode « doublePress »."
+        },
+        "safeQuit.protect.quit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Protéger « Quitter » (Ctrl+Q sous Linux, Cmd+Q sous macOS)."
+        },
+        "safeQuit.protect.closeWindow": {
+          "type": "boolean",
+          "default": true,
+          "description": "Protéger « Fermer la fenêtre » (Ctrl/Cmd+Shift+W, et Ctrl/Cmd+W quand aucun éditeur n'est ouvert)."
+        },
+        "safeQuit.protect.closeFolder": {
+          "type": "boolean",
+          "default": false,
+          "description": "Protéger « Fermer le dossier » (Ctrl/Cmd+K F)."
+        },
+        "safeQuit.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Afficher l'indicateur de protection dans la barre d'état."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.0"
+  }
+}
