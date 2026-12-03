@@ -1,5 +1,5 @@
 # Publie l'extension quand on pousse un tag de version, par exemple :
-#   git tag v1.2.0 && git push origin v1.2.0
+#   git tag v1.0.2 && git push origin v1.0.2
 #
 # Secrets du dépôt (Settings → Secrets and variables → Actions) :
 #   VSCE_PAT  (obligatoire) : jeton Azure DevOps, portée « Marketplace → Manage »

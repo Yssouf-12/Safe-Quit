@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.0
+## 1.0.2
 - **Safe Terminal** : confirmation avant de fermer un terminal où un processus tourne (serveur de dev,
   build…), proposée en un clic au démarrage (`terminal.integrated.confirmOnKill: "always"`)
 - Nouvelle commande `Safe Quit: Protéger les terminaux`

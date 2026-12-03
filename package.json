@@ -2,7 +2,7 @@
   "name": "safe-quit",
   "displayName": "Safe Quit – Confirmation avant de quitter",
   "description": "Demande une confirmation avant Ctrl+Q / Cmd+Q, la fermeture de fenêtre ou de dossier. Fini les fermetures accidentelles de VS Code !",
-  "version": "1.2.0",
+  "version": "1.0.2",
   "publisher": "devtools-community",
   "icon": "icon.png",
   "license": "MIT",
