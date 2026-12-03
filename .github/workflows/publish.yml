@@ -1,0 +1,56 @@
+# Publie l'extension quand on pousse un tag de version, par exemple :
+#   git tag v1.2.0 && git push origin v1.2.0
+#
+# Secrets du dépôt (Settings → Secrets and variables → Actions) :
+#   VSCE_PAT  (obligatoire) : jeton Azure DevOps, portée « Marketplace → Manage »
+#   OVSX_PAT  (facultatif)  : jeton open-vsx.org ; si absent, Open VSX est ignoré
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write # pour créer la Release GitHub
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Vérifier que le tag correspond à la version de package.json
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          if [ "${GITHUB_REF_NAME#v}" != "$PKG_VERSION" ]; then
+            echo "::error::Le tag $GITHUB_REF_NAME ne correspond pas à la version $PKG_VERSION de package.json"
+            exit 1
+          fi
+          echo "VSIX=safe-quit-$PKG_VERSION.vsix" >> "$GITHUB_ENV"
+
+      - name: Construire le .vsix
+        run: npx --yes @vscode/vsce package --out "$VSIX"
+
+      - name: Publier sur le VS Code Marketplace
+        run: npx --yes @vscode/vsce publish --packagePath "$VSIX"
+
+      - name: Publier sur Open VSX (Cursor, VSCodium, Windsurf)
+        if: env.OVSX_PAT != ''
+        run: npx --yes ovsx publish "$VSIX"
+
+      - name: Créer la Release GitHub avec le .vsix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "$VSIX" --title "Safe Quit $GITHUB_REF_NAME" --generate-notes

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+- **Safe Terminal** : confirmation avant de fermer un terminal où un processus tourne (serveur de dev,
+  build…), proposée en un clic au démarrage (`terminal.integrated.confirmOnKill: "always"`)
+- Nouvelle commande `Safe Quit: Protéger les terminaux`
+- Les protections natives encore inactives sont proposées dans une seule notification
+- Publication automatique sur le Marketplace (et Open VSX) à chaque tag de version
+
 ## 1.0.1
 - Ajout de l'icône de l'extension
 
