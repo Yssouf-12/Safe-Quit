@@ -17,6 +17,12 @@ Terminaux tués, serveurs de dev arrêtés, débogage perdu… **Safe Quit** dem
   - `doublePress` : appuyez deux fois sur le raccourci, comme dans Chrome.
 - **Alerte fichiers non enregistrés** : la boîte de dialogue indique combien de fichiers sont modifiés.
 - **Barre d'état** : l'icône 🛡️ `Safe Quit` indique si la protection est active ; un clic l'active ou la désactive.
+- **Safe Terminal** : confirmation avant de fermer un terminal où un processus tourne (serveur de dev, build,
+  watch…), que ce soit avec l'icône poubelle, la commande *Kill Terminal* ou en fermant la fenêtre.
+  Safe Quit propose de l'activer en un clic au démarrage ; vous pouvez aussi lancer
+  `Safe Quit: Protéger les terminaux`. Cela active les réglages natifs
+  `"terminal.integrated.confirmOnKill": "always"` et, s'il était désactivé,
+  `"terminal.integrated.confirmOnExit": "hasChildProcesses"`.
 
 ## Paramètres
 
@@ -39,12 +45,13 @@ Terminaux tués, serveurs de dev arrêtés, débogage perdu… **Safe Quit** dem
 - `Safe Quit: Fermer le dossier (avec confirmation)`
 - `Safe Quit: Activer / désactiver la protection`
 - `Safe Quit: Activer la confirmation pour les fermetures à la souris`
+- `Safe Quit: Protéger les terminaux (confirmation avant de tuer un processus)`
 
 ## Installation
 
 ### Depuis le fichier `.vsix`
 ```bash
-code --install-extension safe-quit-1.0.1.vsix
+code --install-extension safe-quit-1.0.2.vsix
 ```
 Ou dans VS Code : panneau Extensions → `…` → **Install from VSIX…**
 
@@ -71,8 +78,16 @@ Pour tester sans installer : ouvrez le dossier dans VS Code et appuyez sur **F5*
 
 ## Contribuer
 
-Les PR sont les bienvenues ! Idées : traductions (l10n), case « Ne plus demander pendant cette session »,
-protection du terminal intégré (`workbench.action.terminal.kill`).
+Les PR sont les bienvenues ! Idées : traductions (l10n), case « Ne plus demander pendant cette session ».
+
+### Publier une nouvelle version
+
+La publication est automatique ([.github/workflows/publish.yml](.github/workflows/publish.yml)) :
+1. Mettez à jour `version` dans `package.json` et le `CHANGELOG.md`, puis commitez.
+2. Créez et poussez le tag correspondant : `git tag v1.0.2 && git push origin main v1.0.2`.
+
+Le workflow vérifie que le tag correspond à la version, publie sur le VS Code Marketplace (secret `VSCE_PAT`),
+sur Open VSX si le secret `OVSX_PAT` existe, et joint le `.vsix` à une Release GitHub.
 
 ## Licence
 

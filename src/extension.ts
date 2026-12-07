@@ -139,49 +139,122 @@ async function toggle(): Promise<void> {
   );
 }
 
-async function enableNativeConfirm(): Promise<void> {
-  await vscode.workspace
-    .getConfiguration('window')
-    .update('confirmBeforeClose', 'always', vscode.ConfigurationTarget.Global);
-  vscode.window.showInformationMessage(
-    'Safe Quit : confirmation activée aussi pour la souris (menu Quitter, bouton ✕, Dock, Alt+F4) 🛡️'
-  );
+/**
+ * Réglage natif de VS Code que Safe Quit propose d'activer, pour couvrir ce que
+ * l'extension ne peut pas intercepter elle-même (souris, OS, terminaux).
+ */
+interface NativeProtection {
+  /** Clé globalState : l'utilisateur a déjà répondu « Activer » ou « Ne plus demander » */
+  doneKey: string;
+  /** Question posée quand c'est la seule protection proposée */
+  question: string;
+  /** Morceau de phrase utilisé quand plusieurs protections sont proposées ensemble */
+  summary: string;
+  /** Message affiché après activation */
+  enabledMessage: string;
+  /** Message affiché par la commande manuelle si c'est déjà actif */
+  alreadyOnMessage: string;
+  isOn(): boolean;
+  enable(): Promise<void>;
 }
 
+const WINDOW_PROTECTION: NativeProtection = {
+  doneKey: NATIVE_PROMPT_DONE_KEY,
+  question:
+    'Safe Quit protège les raccourcis clavier. Activer aussi la confirmation de VS Code pour les ' +
+    'fermetures à la souris (menu Quitter, bouton ✕, Dock macOS, Alt+F4) ?',
+  summary: 'les fermetures à la souris (menu Quitter, bouton ✕, Dock macOS, Alt+F4)',
+  enabledMessage:
+    'Safe Quit : confirmation activée aussi pour la souris (menu Quitter, bouton ✕, Dock, Alt+F4) 🛡️',
+  alreadyOnMessage:
+    'Safe Quit : la confirmation à la fermeture (window.confirmBeforeClose) est déjà activée.',
+  isOn: nativeConfirmIsAlways,
+  enable: async () => {
+    await vscode.workspace
+      .getConfiguration('window')
+      .update('confirmBeforeClose', 'always', vscode.ConfigurationTarget.Global);
+  },
+};
+
 /**
- * Au premier lancement, propose d'activer `window.confirmBeforeClose: "always"`,
- * qui couvre les fermetures que l'extension ne peut pas intercepter.
- * @param force afficher même si l'utilisateur a déjà répondu (commande manuelle)
+ * Safe Terminal : VS Code sait déjà demander confirmation avant de tuer un terminal
+ * où un processus tourne (serveur de dev, build, watch…), mais par défaut seulement
+ * pour les terminaux ouverts dans l'éditeur. On l'active partout, ainsi qu'à la
+ * fermeture de la fenêtre.
  */
-async function offerNativeConfirm(context: vscode.ExtensionContext, force = false): Promise<void> {
-  if (nativeConfirmIsAlways()) {
-    if (force) {
-      vscode.window.showInformationMessage(
-        'Safe Quit : la confirmation à la fermeture (window.confirmBeforeClose) est déjà activée.'
-      );
+const TERMINAL_PROTECTION: NativeProtection = {
+  doneKey: 'safeQuit.terminalPromptDone',
+  question:
+    'Safe Quit peut aussi protéger vos terminaux : VS Code demandera confirmation avant de fermer un ' +
+    'terminal où un processus tourne (serveur de dev, build, watch…). Activer ?',
+  summary: 'les terminaux où un processus tourne (serveur de dev, build…)',
+  enabledMessage:
+    'Safe Quit : terminaux protégés, une confirmation sera demandée avant de tuer un processus en cours 🛡️',
+  alreadyOnMessage: 'Safe Quit : les terminaux sont déjà protégés.',
+  isOn: () => {
+    const term = vscode.workspace.getConfiguration('terminal.integrated');
+    return (
+      term.get<string>('confirmOnKill') === 'always' && term.get<string>('confirmOnExit') !== 'never'
+    );
+  },
+  enable: async () => {
+    const term = vscode.workspace.getConfiguration('terminal.integrated');
+    await term.update('confirmOnKill', 'always', vscode.ConfigurationTarget.Global);
+    // Ne pas écraser un "always" choisi par l'utilisateur : seulement sortir de "never".
+    if (term.get<string>('confirmOnExit') === 'never') {
+      await term.update('confirmOnExit', 'hasChildProcesses', vscode.ConfigurationTarget.Global);
     }
+  },
+};
+
+const NATIVE_PROTECTIONS = [WINDOW_PROTECTION, TERMINAL_PROTECTION];
+
+/**
+ * Propose, en une seule notification, d'activer les protections natives encore inactives.
+ * Au démarrage, ne repropose pas celles auxquelles l'utilisateur a déjà répondu.
+ * @param only commande manuelle : ne proposer que cette protection, même si déjà refusée
+ */
+async function offerNativeProtections(
+  context: vscode.ExtensionContext,
+  only?: NativeProtection
+): Promise<void> {
+  if (only?.isOn()) {
+    vscode.window.showInformationMessage(only.alreadyOnMessage);
     return;
   }
-  if (!force && context.globalState.get<boolean>(NATIVE_PROMPT_DONE_KEY)) {
+  const pending = only
+    ? [only]
+    : NATIVE_PROTECTIONS.filter((p) => !p.isOn() && !context.globalState.get<boolean>(p.doneKey));
+  if (pending.length === 0) {
     return;
   }
+
+  const question =
+    pending.length === 1
+      ? pending[0].question
+      : 'Safe Quit protège les raccourcis clavier. Activer aussi la confirmation de VS Code pour ' +
+        pending.map((p) => p.summary).join(', et pour ') +
+        ' ?';
 
   const enable = 'Activer';
   const later = 'Plus tard';
   const never = 'Ne plus demander';
-  const choice = await vscode.window.showInformationMessage(
-    'Safe Quit protège les raccourcis clavier. Activer aussi la confirmation de VS Code pour les ' +
-      'fermetures à la souris (menu Quitter, bouton ✕, Dock macOS, Alt+F4) ?',
-    enable,
-    later,
-    never
-  );
+  const choice = await vscode.window.showInformationMessage(question, enable, later, never);
 
   if (choice === enable) {
-    await enableNativeConfirm();
-    await context.globalState.update(NATIVE_PROMPT_DONE_KEY, true);
+    for (const p of pending) {
+      await p.enable();
+      await context.globalState.update(p.doneKey, true);
+    }
+    vscode.window.showInformationMessage(
+      pending.length === 1
+        ? pending[0].enabledMessage
+        : 'Safe Quit : protections activées pour la souris et pour les terminaux 🛡️'
+    );
   } else if (choice === never) {
-    await context.globalState.update(NATIVE_PROMPT_DONE_KEY, true);
+    for (const p of pending) {
+      await context.globalState.update(p.doneKey, true);
+    }
   }
   // « Plus tard » ou notification fermée : on reposera la question au prochain lancement.
 }
@@ -197,7 +270,10 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('safeQuit.closeFolder', () => guarded('closeFolder')),
     vscode.commands.registerCommand('safeQuit.toggle', toggle),
     vscode.commands.registerCommand('safeQuit.enableNativeConfirm', () =>
-      offerNativeConfirm(context, true)
+      offerNativeProtections(context, WINDOW_PROTECTION)
+    ),
+    vscode.commands.registerCommand('safeQuit.protectTerminals', () =>
+      offerNativeProtections(context, TERMINAL_PROTECTION)
     ),
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration('safeQuit')) {
@@ -207,7 +283,7 @@ export function activate(context: vscode.ExtensionContext): void {
   );
 
   updateStatusBar();
-  void offerNativeConfirm(context);
+  void offerNativeProtections(context);
 }
 
 export function deactivate(): void {
