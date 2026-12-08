@@ -16,7 +16,9 @@ Terminals killed, dev servers stopped, debug session lost… **Safe Quit** asks 
 
 - **Two confirmation modes**
   - `dialog`: a modal "Quit / Cancel" dialog.
-  - `doublePress`: press the shortcut twice, like in Chrome.
+  - `doublePress`: press the shortcut twice, like in Chrome. When VS Code is going to ask by itself
+    (`"window.confirmBeforeClose"` set to `"always"`, or `"keyboardOnly"`, the macOS default), Safe Quit
+    lets VS Code's dialog handle "Quit" and "Close Window" so you are never asked twice.
 - **Unsaved files warning**: the dialog tells you how many files have unsaved changes.
 - **Status bar**: the 🛡️ `Safe Quit` icon shows whether protection is on; click it to turn it on or off.
 - **Safe Terminal**: asks for confirmation before closing a terminal with a running process (dev server,
@@ -75,6 +77,12 @@ To try it without installing: open the folder in VS Code and press **F5**.
   Once this setting is on, Safe Quit lets the built-in dialog handle "Quit" and "Close Window", to avoid
   asking twice.
 - On Windows, `Ctrl+Q` is not "Quit" (it opens *Quick Open View*), so it is left unchanged.
+- Quitting while a terminal is running a process can show two dialogs: VS Code's "Are you sure you want
+  to quit?" and then its terminal warning. Both come from VS Code itself, and an extension cannot tell
+  whether a terminal is running a process, so Safe Quit cannot merge them.
+- In **Cursor** and **Windsurf**, `Cmd/Ctrl+K` opens the AI inline edit, so the `Cmd/Ctrl+K F` shortcut
+  ("Close folder") may never reach Safe Quit. Use the `Safe Quit: Close Folder (with confirmation)`
+  command instead, or bind it to another shortcut.
 
 ## Contributing
 

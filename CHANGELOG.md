@@ -1,5 +1,11 @@
 # Changelog
 
+## Non publié
+- Mode « double appui » : plus de double confirmation quand VS Code demande déjà lui-même
+  (`window.confirmBeforeClose` à `"keyboardOnly"`, valeur par défaut sur macOS)
+- README : limites documentées (deux boîtes de dialogue en quittant avec un terminal actif,
+  raccourci `Cmd/Ctrl+K F` dans Cursor et Windsurf)
+
 ## 1.0.3
 - L'extension est disponible en anglais (langue par défaut) et en français : elle suit la langue
   d'affichage de VS Code

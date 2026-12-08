@@ -16,7 +16,10 @@ Terminaux tués, serveurs de dev arrêtés, débogage perdu… **Safe Quit** dem
 
 - **Deux modes de confirmation**
   - `dialog` : une boîte de dialogue modale « Quitter / Annuler ».
-  - `doublePress` : appuyez deux fois sur le raccourci, comme dans Chrome.
+  - `doublePress` : appuyez deux fois sur le raccourci, comme dans Chrome. Quand VS Code va demander
+    lui-même (`"window.confirmBeforeClose"` à `"always"`, ou à `"keyboardOnly"`, la valeur par défaut sur
+    macOS), Safe Quit laisse la boîte de dialogue de VS Code gérer « Quitter » et « Fermer la fenêtre » :
+    vous n'êtes jamais interrogé deux fois.
 - **Alerte fichiers non enregistrés** : la boîte de dialogue indique combien de fichiers sont modifiés.
 - **Barre d'état** : l'icône 🛡️ `Safe Quit` indique si la protection est active ; un clic l'active ou la désactive.
 - **Safe Terminal** : confirmation avant de fermer un terminal où un processus tourne (serveur de dev, build,
@@ -78,6 +81,13 @@ Pour tester sans installer : ouvrez le dossier dans VS Code et appuyez sur **F5*
   Une fois ce réglage actif, Safe Quit laisse la boîte de dialogue native gérer « Quitter » et
   « Fermer la fenêtre », pour éviter une double confirmation.
 - Sous Windows, `Ctrl+Q` n'est pas « Quitter » (il ouvre *Quick Open View*), il n'est donc pas modifié.
+- Quitter alors qu'un terminal exécute un processus peut afficher deux boîtes de dialogue : « Voulez-vous
+  vraiment quitter ? » de VS Code, puis son avertissement sur les terminaux. Les deux viennent de VS Code,
+  et une extension ne peut pas savoir si un processus tourne dans un terminal : Safe Quit ne peut pas les
+  regrouper.
+- Dans **Cursor** et **Windsurf**, `Cmd/Ctrl+K` ouvre l'édition par IA : le raccourci `Cmd/Ctrl+K F`
+  (« Fermer le dossier ») risque de ne jamais atteindre Safe Quit. Utilisez plutôt la commande
+  `Safe Quit: Fermer le dossier (avec confirmation)`, ou associez-la à un autre raccourci.
 
 ## Contribuer
 

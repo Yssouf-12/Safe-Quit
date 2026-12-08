@@ -77,30 +77,45 @@
       {
         "key": "ctrl+q",
         "command": "safeQuit.quit",
+        "args": {
+          "viaKeyboard": true
+        },
         "when": "isLinux && config.safeQuit.enabled && config.safeQuit.protect.quit"
       },
       {
         "key": "ctrl+q",
         "mac": "cmd+q",
         "command": "safeQuit.quit",
+        "args": {
+          "viaKeyboard": true
+        },
         "when": "isMac && config.safeQuit.enabled && config.safeQuit.protect.quit"
       },
       {
         "key": "ctrl+shift+w",
         "mac": "cmd+shift+w",
         "command": "safeQuit.closeWindow",
+        "args": {
+          "viaKeyboard": true
+        },
         "when": "config.safeQuit.enabled && config.safeQuit.protect.closeWindow"
       },
       {
         "key": "ctrl+w",
         "mac": "cmd+w",
         "command": "safeQuit.closeWindow",
+        "args": {
+          "viaKeyboard": true
+        },
         "when": "config.safeQuit.enabled && config.safeQuit.protect.closeWindow && !editorIsOpen && !multipleEditorGroups"
       },
       {
         "key": "ctrl+k f",
         "mac": "cmd+k f",
         "command": "safeQuit.closeFolder",
+        "args": {
+          "viaKeyboard": true
+        },
         "when": "config.safeQuit.enabled && config.safeQuit.protect.closeFolder && workbenchState != 'empty'"
       }
     ],

@@ -95,7 +95,32 @@ function nativeConfirmIsAlways(): boolean {
   return vscode.workspace.getConfiguration('window').get<string>('confirmBeforeClose') === 'always';
 }
 
-async function guarded(action: Action): Promise<void> {
+/** Arguments passés par les raccourcis clavier (voir "args" dans package.json). */
+interface GuardedArgs {
+  viaKeyboard?: boolean;
+}
+
+/**
+ * VS Code demandera-t-il lui-même confirmation quand on exécutera la commande native ?
+ * D'après son code (workbench.action.quit et la fermeture de fenêtre) : oui si
+ * window.confirmBeforeClose vaut "always", ou "keyboardOnly" pendant qu'une touche de
+ * modification est enfoncée. « Fermer le dossier » n'est jamais confirmé par VS Code.
+ */
+function nativeWillAsk(action: Action, mode: string, viaKeyboard: boolean): boolean {
+  if (action === 'closeFolder') {
+    return false;
+  }
+  if (nativeConfirmIsAlways()) {
+    return true;
+  }
+  // En mode double appui, le second appui exécute la commande alors que Cmd/Ctrl est
+  // encore enfoncé : avec "keyboardOnly" (défaut sur macOS), VS Code redemande.
+  // En mode dialogue, la touche est relâchée quand on clique : pas de seconde question.
+  const setting = vscode.workspace.getConfiguration('window').get<string>('confirmBeforeClose');
+  return setting === 'keyboardOnly' && viaKeyboard && mode === 'doublePress';
+}
+
+async function guarded(action: Action, args?: GuardedArgs): Promise<void> {
   const info = ACTIONS[action];
 
   if (!config().get<boolean>('enabled', true)) {
@@ -103,14 +128,14 @@ async function guarded(action: Action): Promise<void> {
     return;
   }
 
-  // Si la confirmation native est active, VS Code demande déjà avant de quitter
-  // ou de fermer la fenêtre : on évite une double confirmation.
-  if ((action === 'quit' || action === 'closeWindow') && nativeConfirmIsAlways()) {
+  const mode = config().get<string>('mode', 'dialog');
+
+  // Si VS Code va déjà demander confirmation, on ne demande pas une seconde fois.
+  if (nativeWillAsk(action, mode, args?.viaKeyboard === true)) {
     await vscode.commands.executeCommand(info.command);
     return;
   }
 
-  const mode = config().get<string>('mode', 'dialog');
   const ok =
     mode === 'doublePress'
       ? confirmWithDoublePress(action, info)
@@ -271,9 +296,13 @@ export function activate(context: vscode.ExtensionContext): void {
 
   context.subscriptions.push(
     statusItem,
-    vscode.commands.registerCommand('safeQuit.quit', () => guarded('quit')),
-    vscode.commands.registerCommand('safeQuit.closeWindow', () => guarded('closeWindow')),
-    vscode.commands.registerCommand('safeQuit.closeFolder', () => guarded('closeFolder')),
+    vscode.commands.registerCommand('safeQuit.quit', (args?: GuardedArgs) => guarded('quit', args)),
+    vscode.commands.registerCommand('safeQuit.closeWindow', (args?: GuardedArgs) =>
+      guarded('closeWindow', args)
+    ),
+    vscode.commands.registerCommand('safeQuit.closeFolder', (args?: GuardedArgs) =>
+      guarded('closeFolder', args)
+    ),
     vscode.commands.registerCommand('safeQuit.toggle', toggle),
     vscode.commands.registerCommand('safeQuit.enableNativeConfirm', () =>
       offerNativeProtections(context, WINDOW_PROTECTION)
