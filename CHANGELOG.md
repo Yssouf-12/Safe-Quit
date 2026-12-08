@@ -1,6 +1,6 @@
 # Changelog
 
-## Non publié
+## 1.0.3
 - L'extension est disponible en anglais (langue par défaut) et en français : elle suit la langue
   d'affichage de VS Code
 - README en anglais pour le Marketplace et Open VSX, version française dans `README.fr.md`

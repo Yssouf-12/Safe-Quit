@@ -54,7 +54,7 @@ Terminaux tués, serveurs de dev arrêtés, débogage perdu… **Safe Quit** dem
 
 ### Depuis le fichier `.vsix`
 ```bash
-code --install-extension safe-quit-1.0.2.vsix
+code --install-extension safe-quit-1.0.3.vsix
 ```
 Ou dans VS Code : panneau Extensions → `…` → **Install from VSIX…**
 
@@ -91,7 +91,7 @@ Les PR sont les bienvenues ! Idées : d'autres traductions, case « Ne plus dema
 
 La publication est automatique ([.github/workflows/publish.yml](.github/workflows/publish.yml)) :
 1. Mettez à jour `version` dans `package.json` et le `CHANGELOG.md`, puis commitez.
-2. Créez et poussez le tag correspondant : `git tag v1.0.2 && git push origin main v1.0.2`.
+2. Créez et poussez le tag correspondant : `git tag vX.Y.Z && git push origin main vX.Y.Z`.
 
 Le workflow vérifie que le tag correspond à la version, publie sur le VS Code Marketplace (secret `VSCE_PAT`),
 sur Open VSX si le secret `OVSX_PAT` existe, et joint le `.vsix` à une Release GitHub.
