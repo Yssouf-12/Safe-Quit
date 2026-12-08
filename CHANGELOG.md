@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3
+- L'extension est disponible en anglais (langue par défaut) et en français : elle suit la langue
+  d'affichage de VS Code
+- README en anglais pour le Marketplace et Open VSX, version française dans `README.fr.md`
+- Mots-clés du Marketplace enrichis (accidental, prevent, terminal, kill terminal…)
+
 ## 1.0.2
 - **Safe Terminal** : confirmation avant de fermer un terminal où un processus tourne (serveur de dev,
   build…), proposée en un clic au démarrage (`terminal.integrated.confirmOnKill: "always"`)
