@@ -1,7 +1,7 @@
 {
   "name": "safe-quit",
-  "displayName": "Safe Quit – Confirmation avant de quitter",
-  "description": "Demande une confirmation avant Ctrl+Q / Cmd+Q, la fermeture de fenêtre ou de dossier. Fini les fermetures accidentelles de VS Code !",
+  "displayName": "%displayName%",
+  "description": "%description%",
   "version": "1.0.2",
   "publisher": "devtools-community",
   "icon": "icon.png",
@@ -24,47 +24,52 @@
   "keywords": [
     "quit",
     "confirm",
-    "ctrl+q",
+    "confirmation",
     "cmd+q",
+    "ctrl+q",
     "close",
+    "accidental",
+    "prevent",
     "safety",
-    "quitter",
-    "confirmation"
+    "terminal",
+    "kill terminal",
+    "quitter"
   ],
   "activationEvents": [
     "onStartupFinished"
   ],
   "main": "./out/extension.js",
+  "l10n": "./l10n",
   "contributes": {
     "commands": [
       {
         "command": "safeQuit.quit",
-        "title": "Quitter (avec confirmation)",
+        "title": "%command.quit%",
         "category": "Safe Quit"
       },
       {
         "command": "safeQuit.closeWindow",
-        "title": "Fermer la fenêtre (avec confirmation)",
+        "title": "%command.closeWindow%",
         "category": "Safe Quit"
       },
       {
         "command": "safeQuit.closeFolder",
-        "title": "Fermer le dossier (avec confirmation)",
+        "title": "%command.closeFolder%",
         "category": "Safe Quit"
       },
       {
         "command": "safeQuit.toggle",
-        "title": "Activer / désactiver la protection",
+        "title": "%command.toggle%",
         "category": "Safe Quit"
       },
       {
         "command": "safeQuit.enableNativeConfirm",
-        "title": "Activer la confirmation pour les fermetures à la souris",
+        "title": "%command.enableNativeConfirm%",
         "category": "Safe Quit"
       },
       {
         "command": "safeQuit.protectTerminals",
-        "title": "Protéger les terminaux (confirmation avant de tuer un processus)",
+        "title": "%command.protectTerminals%",
         "category": "Safe Quit"
       }
     ],
@@ -105,7 +110,7 @@
         "safeQuit.enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Active la protection contre les fermetures accidentelles."
+          "description": "%config.enabled%"
         },
         "safeQuit.mode": {
           "type": "string",
@@ -114,38 +119,38 @@
             "doublePress"
           ],
           "enumDescriptions": [
-            "Affiche une boîte de dialogue de confirmation.",
-            "Il faut appuyer deux fois sur le raccourci (comme Chrome)."
+            "%config.mode.dialog%",
+            "%config.mode.doublePress%"
           ],
           "default": "dialog",
-          "description": "Méthode de confirmation."
+          "description": "%config.mode%"
         },
         "safeQuit.doublePressDelay": {
           "type": "number",
           "default": 1500,
           "minimum": 300,
           "maximum": 5000,
-          "description": "Délai (ms) pour le second appui en mode « doublePress »."
+          "description": "%config.doublePressDelay%"
         },
         "safeQuit.protect.quit": {
           "type": "boolean",
           "default": true,
-          "description": "Protéger « Quitter » (Ctrl+Q sous Linux, Cmd+Q sous macOS)."
+          "description": "%config.protect.quit%"
         },
         "safeQuit.protect.closeWindow": {
           "type": "boolean",
           "default": true,
-          "description": "Protéger « Fermer la fenêtre » (Ctrl/Cmd+Shift+W, et Ctrl/Cmd+W quand aucun éditeur n'est ouvert)."
+          "description": "%config.protect.closeWindow%"
         },
         "safeQuit.protect.closeFolder": {
           "type": "boolean",
           "default": false,
-          "description": "Protéger « Fermer le dossier » (Ctrl/Cmd+K F)."
+          "description": "%config.protect.closeFolder%"
         },
         "safeQuit.showStatusBar": {
           "type": "boolean",
           "default": true,
-          "description": "Afficher l'indicateur de protection dans la barre d'état."
+          "description": "%config.showStatusBar%"
         }
       }
     }

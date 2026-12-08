@@ -1,36 +1,38 @@
-# 🛡️ Safe Quit – Confirmation avant de quitter VS Code
+# 🛡️ Safe Quit – Confirm Before Quitting VS Code
 
-Vous avez déjà fermé VS Code par accident en visant **Ctrl+W** et en tapant **Ctrl+Q** (ou **Cmd+Q** sur Mac) ?
-Terminaux tués, serveurs de dev arrêtés, débogage perdu… **Safe Quit** demande une confirmation avant de fermer.
+🇫🇷 [Version française](README.fr.md)
 
-## Fonctionnalités
+Ever closed VS Code by accident, aiming for **Ctrl+W** and hitting **Ctrl+Q** (or **Cmd+Q** on Mac)?
+Terminals killed, dev servers stopped, debug session lost… **Safe Quit** asks for confirmation before closing.
 
-| Action protégée | Linux | macOS | Windows | Par défaut |
+## Features
+
+| Protected action | Linux | macOS | Windows | Default |
 |---|---|---|---|---|
-| Quitter VS Code | `Ctrl+Q` | `Cmd+Q` | — (pas de raccourci natif) | ✅ |
-| Fermer la fenêtre | `Ctrl+Shift+W` | `Cmd+Shift+W` | `Ctrl+Shift+W` | ✅ |
-| Fermer la fenêtre (aucun éditeur ouvert) | `Ctrl+W` | `Cmd+W` | `Ctrl+W` | ✅ |
-| Fermer le dossier | `Ctrl+K F` | `Cmd+K F` | `Ctrl+K F` | ❌ (optionnel) |
+| Quit VS Code | `Ctrl+Q` | `Cmd+Q` | — (no native shortcut) | ✅ |
+| Close window | `Ctrl+Shift+W` | `Cmd+Shift+W` | `Ctrl+Shift+W` | ✅ |
+| Close window (no editor open) | `Ctrl+W` | `Cmd+W` | `Ctrl+W` | ✅ |
+| Close folder | `Ctrl+K F` | `Cmd+K F` | `Ctrl+K F` | ❌ (optional) |
 
-- **Deux modes de confirmation**
-  - `dialog` : une boîte de dialogue modale « Quitter / Annuler ».
-  - `doublePress` : appuyez deux fois sur le raccourci, comme dans Chrome.
-- **Alerte fichiers non enregistrés** : la boîte de dialogue indique combien de fichiers sont modifiés.
-- **Barre d'état** : l'icône 🛡️ `Safe Quit` indique si la protection est active ; un clic l'active ou la désactive.
-- **Safe Terminal** : confirmation avant de fermer un terminal où un processus tourne (serveur de dev, build,
-  watch…), que ce soit avec l'icône poubelle, la commande *Kill Terminal* ou en fermant la fenêtre.
-  Safe Quit propose de l'activer en un clic au démarrage ; vous pouvez aussi lancer
-  `Safe Quit: Protéger les terminaux`. Cela active les réglages natifs
-  `"terminal.integrated.confirmOnKill": "always"` et, s'il était désactivé,
-  `"terminal.integrated.confirmOnExit": "hasChildProcesses"`.
+- **Two confirmation modes**
+  - `dialog`: a modal "Quit / Cancel" dialog.
+  - `doublePress`: press the shortcut twice, like in Chrome.
+- **Unsaved files warning**: the dialog tells you how many files have unsaved changes.
+- **Status bar**: the 🛡️ `Safe Quit` icon shows whether protection is on; click it to turn it on or off.
+- **Safe Terminal**: asks for confirmation before closing a terminal with a running process (dev server,
+  build, watch…), whether from the trash icon, the *Kill Terminal* command or by closing the window.
+  Safe Quit offers to turn it on in one click at startup; you can also run `Safe Quit: Protect Terminals`.
+  It relies on VS Code's built-in settings `"terminal.integrated.confirmOnKill": "always"` and, if it was
+  turned off, `"terminal.integrated.confirmOnExit": "hasChildProcesses"`.
+- **English and French**: the extension follows your VS Code display language.
 
-## Paramètres
+## Settings
 
 ```jsonc
 {
-  "safeQuit.enabled": true,             // Protection globale
+  "safeQuit.enabled": true,             // Global protection
   "safeQuit.mode": "dialog",            // "dialog" | "doublePress"
-  "safeQuit.doublePressDelay": 1500,    // ms, pour le mode doublePress
+  "safeQuit.doublePressDelay": 1500,    // ms, for doublePress mode
   "safeQuit.protect.quit": true,
   "safeQuit.protect.closeWindow": true,
   "safeQuit.protect.closeFolder": false,
@@ -38,57 +40,59 @@ Terminaux tués, serveurs de dev arrêtés, débogage perdu… **Safe Quit** dem
 }
 ```
 
-## Commandes (palette `Ctrl/Cmd+Shift+P`)
+## Commands (Command Palette `Ctrl/Cmd+Shift+P`)
 
-- `Safe Quit: Quitter (avec confirmation)`
-- `Safe Quit: Fermer la fenêtre (avec confirmation)`
-- `Safe Quit: Fermer le dossier (avec confirmation)`
-- `Safe Quit: Activer / désactiver la protection`
-- `Safe Quit: Activer la confirmation pour les fermetures à la souris`
-- `Safe Quit: Protéger les terminaux (confirmation avant de tuer un processus)`
+- `Safe Quit: Quit (with confirmation)`
+- `Safe Quit: Close Window (with confirmation)`
+- `Safe Quit: Close Folder (with confirmation)`
+- `Safe Quit: Turn Protection On / Off`
+- `Safe Quit: Turn On Confirmation for Mouse Closes`
+- `Safe Quit: Protect Terminals (confirm before killing a process)`
 
 ## Installation
 
-### Depuis le fichier `.vsix`
-```bash
-code --install-extension safe-quit-1.0.2.vsix
-```
-Ou dans VS Code : panneau Extensions → `…` → **Install from VSIX…**
+- **VS Code**: search for "Safe Quit" in the Extensions view, or install it from the
+  [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=devtools-community.safe-quit).
+- **Cursor, VSCodium, Windsurf**: install it from
+  [Open VSX](https://open-vsx.org/extension/devtools-community/safe-quit).
 
-### Depuis les sources
+### From source
 ```bash
 git clone https://github.com/Yssouf-12/Safe-Quit.git safe-quit && cd safe-quit
 npm install
 npm run compile
 npx @vscode/vsce package
 ```
-Pour tester sans installer : ouvrez le dossier dans VS Code et appuyez sur **F5**.
+To try it without installing: open the folder in VS Code and press **F5**.
 
-## Limites connues
+## Known limitations
 
-- L'extension intercepte les **raccourcis clavier** et les commandes de la palette. Les fermetures faites
-  **à la souris** (menu Fichier → Quitter, bouton ✕ de la fenêtre, Dock macOS) ou par l'OS (**Alt+F4** sous
-  Windows/Linux) ne passent pas par les raccourcis de VS Code : pour celles-là, il faut le paramètre natif
-  `"window.confirmBeforeClose": "always"`. **Au premier lancement, Safe Quit propose de l'activer en un clic**
-  (bouton « Activer »). Vous pouvez aussi le faire plus tard avec la commande
-  `Safe Quit: Activer la confirmation pour les fermetures à la souris`.
-  Une fois ce réglage actif, Safe Quit laisse la boîte de dialogue native gérer « Quitter » et
-  « Fermer la fenêtre », pour éviter une double confirmation.
-- Sous Windows, `Ctrl+Q` n'est pas « Quitter » (il ouvre *Quick Open View*), il n'est donc pas modifié.
+- The extension intercepts **keyboard shortcuts** and Command Palette commands. Closing **with the mouse**
+  (File → Quit menu, window ✕ button, macOS Dock) or from the OS (**Alt+F4** on Windows/Linux) doesn't go
+  through VS Code shortcuts: for those, the built-in setting `"window.confirmBeforeClose": "always"` is
+  needed. **On first launch, Safe Quit offers to turn it on in one click** ("Turn On" button). You can also
+  do it later with `Safe Quit: Turn On Confirmation for Mouse Closes`.
+  Once this setting is on, Safe Quit lets the built-in dialog handle "Quit" and "Close Window", to avoid
+  asking twice.
+- On Windows, `Ctrl+Q` is not "Quit" (it opens *Quick Open View*), so it is left unchanged.
 
-## Contribuer
+## Contributing
 
-Les PR sont les bienvenues ! Idées : traductions (l10n), case « Ne plus demander pendant cette session ».
+Pull requests are welcome! Ideas: more translations, a "Don't ask again this session" option.
 
-### Publier une nouvelle version
+### Adding a language
+- Interface messages: copy `l10n/bundle.l10n.fr.json` to `l10n/bundle.l10n.<lang>.json` and translate the values.
+- Command and setting names: copy `package.nls.fr.json` to `package.nls.<lang>.json`.
 
-La publication est automatique ([.github/workflows/publish.yml](.github/workflows/publish.yml)) :
-1. Mettez à jour `version` dans `package.json` et le `CHANGELOG.md`, puis commitez.
-2. Créez et poussez le tag correspondant : `git tag v1.0.2 && git push origin main v1.0.2`.
+### Releasing a new version
 
-Le workflow vérifie que le tag correspond à la version, publie sur le VS Code Marketplace (secret `VSCE_PAT`),
-sur Open VSX si le secret `OVSX_PAT` existe, et joint le `.vsix` à une Release GitHub.
+Publishing is automated ([.github/workflows/publish.yml](.github/workflows/publish.yml)):
+1. Update `version` in `package.json` and `CHANGELOG.md`, then commit.
+2. Create and push the matching tag: `git tag vX.Y.Z && git push origin main vX.Y.Z`.
 
-## Licence
+The workflow checks that the tag matches the version, publishes to the VS Code Marketplace (`VSCE_PAT`
+secret), to Open VSX if the `OVSX_PAT` secret exists, and attaches the `.vsix` to a GitHub Release.
+
+## License
 
 MIT

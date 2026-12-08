@@ -1,0 +1,19 @@
+{
+  "displayName": "Safe Quit – Confirm Before Quitting",
+  "description": "Asks for confirmation before Cmd+Q / Ctrl+Q, closing the window or the folder, and before killing a terminal with a running process. No more accidental VS Code closes!",
+  "command.quit": "Quit (with confirmation)",
+  "command.closeWindow": "Close Window (with confirmation)",
+  "command.closeFolder": "Close Folder (with confirmation)",
+  "command.toggle": "Turn Protection On / Off",
+  "command.enableNativeConfirm": "Turn On Confirmation for Mouse Closes",
+  "command.protectTerminals": "Protect Terminals (confirm before killing a process)",
+  "config.enabled": "Turns on protection against accidental closing.",
+  "config.mode": "Confirmation method.",
+  "config.doublePressDelay": "Delay (ms) for the second press in \"doublePress\" mode.",
+  "config.protect.quit": "Protect \"Quit\" (Ctrl+Q on Linux, Cmd+Q on macOS).",
+  "config.protect.closeWindow": "Protect \"Close Window\" (Ctrl/Cmd+Shift+W, and Ctrl/Cmd+W when no editor is open).",
+  "config.protect.closeFolder": "Protect \"Close Folder\" (Ctrl/Cmd+K F).",
+  "config.showStatusBar": "Show the protection indicator in the status bar.",
+  "config.mode.dialog": "Shows a confirmation dialog.",
+  "config.mode.doublePress": "You have to press the shortcut twice (like Chrome)."
+}
