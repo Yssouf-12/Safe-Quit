@@ -16,7 +16,9 @@ Terminals killed, dev servers stopped, debug session lost… **Safe Quit** asks 
 
 - **Two confirmation modes**
   - `dialog`: a modal "Quit / Cancel" dialog.
-  - `doublePress`: press the shortcut twice, like in Chrome.
+  - `doublePress`: press the shortcut twice, like in Chrome. When VS Code is going to ask by itself
+    (`"window.confirmBeforeClose"` set to `"always"`, or `"keyboardOnly"`, the macOS default), Safe Quit
+    lets VS Code's dialog handle "Quit" and "Close Window" so you are never asked twice.
 - **Unsaved files warning**: the dialog tells you how many files have unsaved changes.
 - **Status bar**: the 🛡️ `Safe Quit` icon shows whether protection is on; click it to turn it on or off.
 - **Safe Terminal**: asks for confirmation before closing a terminal with a running process (dev server,
@@ -39,6 +41,20 @@ Terminals killed, dev servers stopped, debug session lost… **Safe Quit** asks 
   "safeQuit.showStatusBar": true
 }
 ```
+
+### Turning off VS Code's built-in confirmation
+
+If you only want Safe Quit's confirmation, without VS Code's dialog, add this to your `settings.json`:
+
+```jsonc
+"window.confirmBeforeClose": "never"
+```
+
+If Safe Quit offers at startup to turn VS Code's confirmation on, click **Don't Ask Again**.
+
+> ⚠️ **Trade-off:** Safe Quit only protects the keyboard shortcuts. With `"never"`, closing the window
+> with the mouse (the window's close button, the *Quit* menu, the Dock or the taskbar) no longer asks
+> for confirmation.
 
 ## Commands (Command Palette `Ctrl/Cmd+Shift+P`)
 
@@ -75,6 +91,16 @@ To try it without installing: open the folder in VS Code and press **F5**.
   Once this setting is on, Safe Quit lets the built-in dialog handle "Quit" and "Close Window", to avoid
   asking twice.
 - On Windows, `Ctrl+Q` is not "Quit" (it opens *Quick Open View*), so it is left unchanged.
+- Quitting while a terminal is running a process can show two dialogs: VS Code's "Are you sure you want
+  to quit?" and then its terminal warning. Both come from VS Code itself, and an extension cannot tell
+  whether a terminal is running a process, so Safe Quit cannot merge them.
+- In **Cursor** and **Windsurf**, `Cmd/Ctrl+K` opens the AI inline edit, so the `Cmd/Ctrl+K F` shortcut
+  ("Close folder") may never reach Safe Quit. Use the `Safe Quit: Close Folder (with confirmation)`
+  command instead, or bind it to another shortcut:
+  1. Open **Preferences → Keyboard Shortcuts** from the menu (the usual `Cmd/Ctrl+K Cmd/Ctrl+S` shortcut
+     also starts with `Cmd/Ctrl+K`, so it may not work there).
+  2. Search for `Safe Quit: Close Folder`.
+  3. Double-click it and press the shortcut you want.
 
 ## Contributing
 
