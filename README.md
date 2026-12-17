@@ -42,6 +42,20 @@ Terminals killed, dev servers stopped, debug session lost… **Safe Quit** asks 
 }
 ```
 
+### Turning off VS Code's built-in confirmation
+
+If you only want Safe Quit's confirmation, without VS Code's dialog, add this to your `settings.json`:
+
+```jsonc
+"window.confirmBeforeClose": "never"
+```
+
+If Safe Quit offers at startup to turn VS Code's confirmation on, click **Don't Ask Again**.
+
+> ⚠️ **Trade-off:** Safe Quit only protects the keyboard shortcuts. With `"never"`, closing the window
+> with the mouse (the window's close button, the *Quit* menu, the Dock or the taskbar) no longer asks
+> for confirmation.
+
 ## Commands (Command Palette `Ctrl/Cmd+Shift+P`)
 
 - `Safe Quit: Quit (with confirmation)`
@@ -82,7 +96,11 @@ To try it without installing: open the folder in VS Code and press **F5**.
   whether a terminal is running a process, so Safe Quit cannot merge them.
 - In **Cursor** and **Windsurf**, `Cmd/Ctrl+K` opens the AI inline edit, so the `Cmd/Ctrl+K F` shortcut
   ("Close folder") may never reach Safe Quit. Use the `Safe Quit: Close Folder (with confirmation)`
-  command instead, or bind it to another shortcut.
+  command instead, or bind it to another shortcut:
+  1. Open **Preferences → Keyboard Shortcuts** from the menu (the usual `Cmd/Ctrl+K Cmd/Ctrl+S` shortcut
+     also starts with `Cmd/Ctrl+K`, so it may not work there).
+  2. Search for `Safe Quit: Close Folder`.
+  3. Double-click it and press the shortcut you want.
 
 ## Contributing
 

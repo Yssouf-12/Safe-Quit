@@ -7,12 +7,12 @@ Terminaux tués, serveurs de dev arrêtés, débogage perdu… **Safe Quit** dem
 
 ## Fonctionnalités
 
-| Action protégée | Linux | macOS | Windows | Par défaut |
-|---|---|---|---|---|
-| Quitter VS Code | `Ctrl+Q` | `Cmd+Q` | — (pas de raccourci natif) | ✅ |
-| Fermer la fenêtre | `Ctrl+Shift+W` | `Cmd+Shift+W` | `Ctrl+Shift+W` | ✅ |
-| Fermer la fenêtre (aucun éditeur ouvert) | `Ctrl+W` | `Cmd+W` | `Ctrl+W` | ✅ |
-| Fermer le dossier | `Ctrl+K F` | `Cmd+K F` | `Ctrl+K F` | ❌ (optionnel) |
+| Action protégée                          | Linux          | macOS         | Windows                    | Par défaut     |
+| ---------------------------------------- | -------------- | ------------- | -------------------------- | -------------- |
+| Quitter VS Code                          | `Ctrl+Q`       | `Cmd+Q`       | — (pas de raccourci natif) | ✅             |
+| Fermer la fenêtre                        | `Ctrl+Shift+W` | `Cmd+Shift+W` | `Ctrl+Shift+W`             | ✅             |
+| Fermer la fenêtre (aucun éditeur ouvert) | `Ctrl+W`       | `Cmd+W`       | `Ctrl+W`                   | ✅             |
+| Fermer le dossier                        | `Ctrl+K F`     | `Cmd+K F`     | `Ctrl+K F`                 | ❌ (optionnel) |
 
 - **Deux modes de confirmation**
   - `dialog` : une boîte de dialogue modale « Quitter / Annuler ».
@@ -23,7 +23,7 @@ Terminaux tués, serveurs de dev arrêtés, débogage perdu… **Safe Quit** dem
 - **Alerte fichiers non enregistrés** : la boîte de dialogue indique combien de fichiers sont modifiés.
 - **Barre d'état** : l'icône 🛡️ `Safe Quit` indique si la protection est active ; un clic l'active ou la désactive.
 - **Safe Terminal** : confirmation avant de fermer un terminal où un processus tourne (serveur de dev, build,
-  watch…), que ce soit avec l'icône poubelle, la commande *Kill Terminal* ou en fermant la fenêtre.
+  watch…), que ce soit avec l'icône poubelle, la commande _Kill Terminal_ ou en fermant la fenêtre.
   Safe Quit propose de l'activer en un clic au démarrage ; vous pouvez aussi lancer
   `Safe Quit: Protéger les terminaux`. Cela active les réglages natifs
   `"terminal.integrated.confirmOnKill": "always"` et, s'il était désactivé,
@@ -34,15 +34,31 @@ Terminaux tués, serveurs de dev arrêtés, débogage perdu… **Safe Quit** dem
 
 ```jsonc
 {
-  "safeQuit.enabled": true,             // Protection globale
-  "safeQuit.mode": "dialog",            // "dialog" | "doublePress"
-  "safeQuit.doublePressDelay": 1500,    // ms, pour le mode doublePress
+  "safeQuit.enabled": true, // Protection globale
+  "safeQuit.mode": "dialog", // "dialog" | "doublePress"
+  "safeQuit.doublePressDelay": 1500, // ms, pour le mode doublePress
   "safeQuit.protect.quit": true,
   "safeQuit.protect.closeWindow": true,
   "safeQuit.protect.closeFolder": false,
-  "safeQuit.showStatusBar": true
+  "safeQuit.showStatusBar": true,
 }
 ```
+
+### Désactiver la confirmation native de VS Code
+
+Si vous ne voulez que la confirmation de Safe Quit, sans la boîte de dialogue de VS Code, ajoutez ceci
+à votre `settings.json` :
+
+```jsonc
+"window.confirmBeforeClose": "never"
+```
+
+Si Safe Quit vous propose au démarrage d'activer la confirmation de VS Code, cliquez sur
+**Ne plus demander**.
+
+> ⚠️ **Contrepartie :** Safe Quit ne protège que les raccourcis clavier. Avec `"never"`, fermer la
+> fenêtre à la souris (le bouton de fermeture de la fenêtre, le menu _Quitter_, le Dock ou la barre des
+> tâches) ne demande plus de confirmation.
 
 ## Commandes (palette `Ctrl/Cmd+Shift+P`)
 
@@ -56,18 +72,22 @@ Terminaux tués, serveurs de dev arrêtés, débogage perdu… **Safe Quit** dem
 ## Installation
 
 ### Depuis le fichier `.vsix`
+
 ```bash
 code --install-extension safe-quit-1.0.3.vsix
 ```
+
 Ou dans VS Code : panneau Extensions → `…` → **Install from VSIX…**
 
 ### Depuis les sources
+
 ```bash
 git clone https://github.com/Yssouf-12/Safe-Quit.git safe-quit && cd safe-quit
 npm install
 npm run compile
 npx @vscode/vsce package
 ```
+
 Pour tester sans installer : ouvrez le dossier dans VS Code et appuyez sur **F5**.
 
 ## Limites connues
@@ -80,26 +100,32 @@ Pour tester sans installer : ouvrez le dossier dans VS Code et appuyez sur **F5*
   `Safe Quit: Activer la confirmation pour les fermetures à la souris`.
   Une fois ce réglage actif, Safe Quit laisse la boîte de dialogue native gérer « Quitter » et
   « Fermer la fenêtre », pour éviter une double confirmation.
-- Sous Windows, `Ctrl+Q` n'est pas « Quitter » (il ouvre *Quick Open View*), il n'est donc pas modifié.
+- Sous Windows, `Ctrl+Q` n'est pas « Quitter » (il ouvre _Quick Open View_), il n'est donc pas modifié.
 - Quitter alors qu'un terminal exécute un processus peut afficher deux boîtes de dialogue : « Voulez-vous
   vraiment quitter ? » de VS Code, puis son avertissement sur les terminaux. Les deux viennent de VS Code,
   et une extension ne peut pas savoir si un processus tourne dans un terminal : Safe Quit ne peut pas les
   regrouper.
 - Dans **Cursor** et **Windsurf**, `Cmd/Ctrl+K` ouvre l'édition par IA : le raccourci `Cmd/Ctrl+K F`
   (« Fermer le dossier ») risque de ne jamais atteindre Safe Quit. Utilisez plutôt la commande
-  `Safe Quit: Fermer le dossier (avec confirmation)`, ou associez-la à un autre raccourci.
+  `Safe Quit: Fermer le dossier (avec confirmation)`, ou associez-la à un autre raccourci :
+  1. Ouvrez **Préférences → Raccourcis clavier** depuis le menu (le raccourci habituel
+     `Cmd/Ctrl+K Cmd/Ctrl+S` commence lui aussi par `Cmd/Ctrl+K` et risque de ne pas fonctionner).
+  2. Recherchez `Safe Quit: Fermer le dossier`.
+  3. Double-cliquez dessus et tapez le raccourci de votre choix.
 
 ## Contribuer
 
 Les PR sont les bienvenues ! Idées : d'autres traductions, case « Ne plus demander pendant cette session ».
 
 ### Ajouter une langue
+
 - Messages de l'interface : copiez `l10n/bundle.l10n.fr.json` en `l10n/bundle.l10n.<langue>.json` et traduisez les valeurs.
 - Noms des commandes et des paramètres : copiez `package.nls.fr.json` en `package.nls.<langue>.json`.
 
 ### Publier une nouvelle version
 
 La publication est automatique ([.github/workflows/publish.yml](.github/workflows/publish.yml)) :
+
 1. Mettez à jour `version` dans `package.json` et le `CHANGELOG.md`, puis commitez.
 2. Créez et poussez le tag correspondant : `git tag vX.Y.Z && git push origin main vX.Y.Z`.
 
