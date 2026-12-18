@@ -5,6 +5,10 @@
 Ever closed VS Code by accident, aiming for **Ctrl+W** and hitting **Ctrl+Q** (or **Cmd+Q** on Mac)?
 Terminals killed, dev servers stopped, debug session lost… **Safe Quit** asks for confirmation before closing.
 
+<p align="center">
+  <img src="images/demo.gif" alt="Safe Quit demo: pressing Cmd+Q shows a confirmation dialog instead of closing VS Code" width="600">
+</p>
+
 ## Features
 
 | Protected action | Linux | macOS | Windows | Default |

@@ -5,6 +5,10 @@
 Vous avez déjà fermé VS Code par accident en visant **Ctrl+W** et en tapant **Ctrl+Q** (ou **Cmd+Q** sur Mac) ?
 Terminaux tués, serveurs de dev arrêtés, débogage perdu… **Safe Quit** demande une confirmation avant de fermer.
 
+<p align="center">
+  <img src="images/demo.gif" alt="Démo de Safe Quit : Cmd+Q affiche une confirmation au lieu de fermer VS Code" width="600">
+</p>
+
 ## Fonctionnalités
 
 | Action protégée                          | Linux          | macOS         | Windows                    | Par défaut     |

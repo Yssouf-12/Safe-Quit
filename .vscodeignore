@@ -5,3 +5,7 @@ tsconfig.json
 **/*.map
 .gitignore
 .github/**
+images/**
+*.mp4
+*.png
+!icon.png
