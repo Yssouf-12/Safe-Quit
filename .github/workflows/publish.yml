@@ -2,8 +2,10 @@
 #   git tag vX.Y.Z && git push origin vX.Y.Z
 #
 # Secrets du dépôt (Settings → Secrets and variables → Actions) :
-#   VSCE_PAT  (obligatoire) : jeton Azure DevOps, portée « Marketplace → Manage »
-#   OVSX_PAT  (facultatif)  : jeton open-vsx.org ; si absent, Open VSX est ignoré
+#   OVSX_PAT  (facultatif) : jeton open-vsx.org ; si absent, Open VSX est ignoré
+#   VSCE_PAT  (facultatif) : jeton Azure DevOps, portée « Marketplace → Manage » ;
+#                            si absent, envoyez à la main sur le Marketplace le .vsix
+#                            joint à la Release GitHub
 
 name: Publish
 
@@ -44,7 +46,14 @@ jobs:
         run: npx --yes @vscode/vsce package --out "$VSIX"
 
       - name: Publier sur le VS Code Marketplace
+        if: env.VSCE_PAT != ''
         run: npx --yes @vscode/vsce publish --packagePath "$VSIX"
+
+      - name: Rappel publication manuelle sur le Marketplace
+        if: env.VSCE_PAT == ''
+        run: >-
+          echo "::notice::VSCE_PAT absent, envoyez $VSIX (joint à la Release GitHub)
+          sur https://marketplace.visualstudio.com/manage/publishers/devtools-community"
 
       - name: Publier sur Open VSX (Cursor, VSCodium, Windsurf)
         if: env.OVSX_PAT != ''
