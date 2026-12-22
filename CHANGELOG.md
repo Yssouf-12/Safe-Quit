@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5
+- README : animation de démonstration (`images/demo.gif`)
+- Workflow de publication : l'envoi sur le Marketplace devient facultatif (secret `VSCE_PAT`)
+
 ## 1.0.4
 - Mode « double appui » : plus de double confirmation quand VS Code demande déjà lui-même
   (`window.confirmBeforeClose` à `"keyboardOnly"`, valeur par défaut sur macOS)

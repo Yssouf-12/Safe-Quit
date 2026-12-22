@@ -5,6 +5,10 @@
 Ever closed VS Code by accident, aiming for **Ctrl+W** and hitting **Ctrl+Q** (or **Cmd+Q** on Mac)?
 Terminals killed, dev servers stopped, debug session lost… **Safe Quit** asks for confirmation before closing.
 
+<p align="center">
+  <img src="images/demo.gif" alt="Safe Quit demo: pressing Cmd+Q shows a confirmation dialog instead of closing VS Code" width="600">
+</p>
+
 ## Features
 
 | Protected action | Linux | macOS | Windows | Default |
@@ -116,8 +120,10 @@ Publishing is automated ([.github/workflows/publish.yml](.github/workflows/publi
 1. Update `version` in `package.json` and `CHANGELOG.md`, then commit.
 2. Create and push the matching tag: `git tag vX.Y.Z && git push origin main vX.Y.Z`.
 
-The workflow checks that the tag matches the version, publishes to the VS Code Marketplace (`VSCE_PAT`
-secret), to Open VSX if the `OVSX_PAT` secret exists, and attaches the `.vsix` to a GitHub Release.
+The workflow checks that the tag matches the version, publishes to Open VSX if the `OVSX_PAT` secret
+exists, and attaches the `.vsix` to a GitHub Release. It also publishes to the VS Code Marketplace if the
+`VSCE_PAT` secret exists; otherwise, upload the `.vsix` from the Release manually on the
+[Marketplace publisher page](https://marketplace.visualstudio.com/manage/publishers/devtools-community).
 
 ## License
 
