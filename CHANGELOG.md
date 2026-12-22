@@ -1,6 +1,6 @@
 # Changelog
 
-## Non publié
+## 1.0.5
 - README : animation de démonstration (`images/demo.gif`)
 - Workflow de publication : l'envoi sur le Marketplace devient facultatif (secret `VSCE_PAT`)
 

@@ -2,7 +2,7 @@
   "name": "safe-quit",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "publisher": "devtools-community",
   "icon": "icon.png",
   "license": "MIT",
